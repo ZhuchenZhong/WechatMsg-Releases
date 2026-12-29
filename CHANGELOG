@@ -1,0 +1,22 @@
+'''
+:project WechatMsg
+:author k1d
+:desc Windows 微信 4.x / 4.2+ 本地数据库解密、全量归档导出、Web 查看器与只读 MCP 工具链变更记录
+:version 1.0.0
+:last_update 2026/12/29
+'''
+
+:history
+    1.0.0 - 2026/12/29
+        :brief 首个正式版本：微信 4.x / 4.2+ 双路只读密钥提取、WAL 合并解密、全媒体与可选官方 CDN 表情补齐、Web 双窗口、只读 MCP、k1d.tech 授权码门禁与 SHA-256 自动更新
+        - feat(core): 实现 Weixin.exe 只读双路密钥提取（SQLCipher codec 动态 XOR 反推与 Config.Cipher 指针扫描），全部密钥经页 1 HMAC-SHA512 校验
+        - feat(core): 实现 SQLCipher 4 逐页 AES-256-CBC 解密与 SQLite 加密 WAL 已提交事务帧合并
+        - feat(media): 支持 V2 / V1 / 旧版 .dat 图片解码与监听捕获图片密钥、wxgf 转 JPEG（PyAV）、本地与商店表情包 AES-CBC/PersistStore 解码、可选微信官方 CDN 缺失表情联网补齐、SILK v3 语音转 WAV（rsilk）与头像提取
+        - feat(export): 支持全量归档导出及自定义导出（全量、多选会话、对话内勾选消息、单个联系人含媒体整体打包，输出离线 HTML / JSON / TXT / Markdown / CSV，支持 ZIP 临时缓冲下载或写入本地目录）
+        - feat(web): 构建 React Web 激活门禁（/activate）、首次引导（/setup）、工作台（/workflow）、虚拟滚动聊天归档（/viewer）、通讯录主从管理与独立设置页（/settings），统一浅色日志与代码面板及同页返回体验
+        - feat(accounts): 支持多微信账号自动发现、额外目录扫描、自定义别名、离线归档识别与 Web 端热切换
+        - feat(license): 接入 k1d.tech 纯授权码服务（wechatmsg-license 0.1.1），支持用户组与独立签发、WM1- 一次性弹窗交付、Ed25519 签名凭证校验、24 小时断网离线宽限、本机解绑释放名额及 Web/CLI/MCP 全链路门禁
+        - feat(update): 支持基于公开 GitHub Releases（ZhuchenZhong/WechatMsg-Releases）的 SHA-256 校验自动更新，单文件 EXE 支持原子替换与重启
+        - feat(mcp): 新增只读标准 MCP Server（wechatmsg mcp），支持 stdio 与 Streamable HTTP，暴露 10 个本地归档检索与受控导出工具，内置通用 Agent 接入提示词与 Codex / VS Code / Claude Desktop / Cursor 配置
+        - build(release): 提供内置定制多尺寸应用图标的 Windows x64 单文件可执行程序（WechatMsg-v1.0.0-win-x64.exe，默认输出至同级 .wxmsg/，自动顺延空闲端口并禁用 SPA HTML 缓存）与 SHA256SUMS.txt
+        - docs: 补齐合规使用与免责声明（DISCLAIMER.md）、README、AI Agent 接入指南、CLI 参考、MCP 参考、架构说明与隐私安全说明
